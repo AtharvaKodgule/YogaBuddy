@@ -1,0 +1,550 @@
+/* ==========================================
+   LandingPage.css
+   High-Performance Landing Page Styles
+   ========================================== */
+
+/* ---- Fonts ---- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ---- Root & Reset ---- */
+.lp-root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  cursor: none; /* Hide default cursor */
+}
+
+/* ==========================================
+   1. CURSOR
+   ========================================== */
+.lp-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 165, 60, 0.7);
+  box-shadow: 0 0 20px rgba(255, 165, 60, 0.6), 0 0 60px rgba(255, 165, 60, 0.2);
+  pointer-events: none;
+  z-index: 10000;
+  /* Trail effect via transform only */
+  will-change: transform;
+  transition: transform 0.08s linear, width 0.25s ease, height 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lp-cursor.cursor-hover {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 165, 60, 0.2);
+  box-shadow: 0 0 30px rgba(255, 165, 60, 0.5), 0 0 80px rgba(255, 165, 60, 0.15);
+}
+
+/* ==========================================
+   2. AMBIENT BACKGROUND
+   ========================================== */
+.lp-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(135deg,
+    #0a0f1e 0%,
+    #0d1b3e 20%,
+    #12243d 40%,
+    #1a1635 60%,
+    #1c1012 80%,
+    #2a1505 100%
+  );
+  background-size: 300% 300%;
+  animation: lpBreathe 4s ease-in-out infinite alternate;
+  will-change: background-position;
+}
+
+@keyframes lpBreathe {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+/* Noise texture overlay */
+.lp-noise {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Main page scroll container */
+.lp-page {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================
+   3. NAV
+   ========================================== */
+.lp-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 48px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.lp-nav-logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, #ff9f43, #f7c59f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.lp-nav-btn {
+  padding: 10px 28px;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 159, 67, 0.5);
+  background: rgba(255, 159, 67, 0.08);
+  color: #f7c59f;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: none;
+  will-change: transform, opacity;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lp-nav-btn:hover {
+  background: rgba(255, 159, 67, 0.18);
+  box-shadow: 0 0 20px rgba(255, 159, 67, 0.25);
+  transform: scale(1.04);
+}
+
+/* ==========================================
+   4. HERO SECTION
+   ========================================== */
+.lp-hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+}
+
+/* Kinetic headline letters */
+.lp-headline {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0px;
+  margin-bottom: 28px;
+}
+
+.lp-letter {
+  display: inline-block;
+  font-size: clamp(64px, 12vw, 140px);
+  font-weight: 900;
+  letter-spacing: -4px;
+  color: white;
+  will-change: transform, opacity;
+  /* Each letter will have animation-delay applied inline */
+  animation: lpLetterIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+/* Gradient coloring for "Yoga" part vs "Buddy" */
+.lp-letter.accent {
+  background: linear-gradient(135deg, #ff9f43, #ffeaa7, #ff9f43);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: lpLetterIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both, lpGradientShimmer 3s ease infinite 1s;
+  background-position: 0%;
+}
+
+@keyframes lpLetterIn {
+  0% {
+    opacity: 0;
+    transform: translateY(80px) scale(0.4) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes lpGradientShimmer {
+  0%   { background-position: 0%; }
+  50%  { background-position: 100%; }
+  100% { background-position: 0%; }
+}
+
+/* Subheadline blur-to-sharp reveal */
+.lp-subheadline {
+  font-size: clamp(16px, 2.5vw, 24px);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.5px;
+  max-width: 560px;
+  line-height: 1.6;
+  will-change: opacity, filter, transform;
+  animation: lpSubReveal 1.2s ease 1s both;
+}
+
+@keyframes lpSubReveal {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+/* Hero SVG yoga silhouette */
+.lp-hero-svg {
+  margin-top: 60px;
+  will-change: transform;
+  animation: lpFloat 4s ease-in-out infinite;
+}
+
+@keyframes lpFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-18px); }
+}
+
+/* Hero CTA button in hero */
+.lp-hero-cta-wrap {
+  margin-top: 48px;
+  will-change: opacity, transform;
+  animation: lpSubReveal 1.2s ease 1.4s both;
+}
+
+/* ==========================================
+   5. POSE GALLERY (Horizontal Scroll)
+   ========================================== */
+.lp-gallery-section {
+  position: relative;
+}
+
+.lp-gallery-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lp-gallery-header {
+  text-align: center;
+  padding: 0 48px 36px;
+}
+
+.lp-gallery-header h2 {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800;
+  color: white;
+  letter-spacing: -1px;
+}
+
+.lp-gallery-header p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.lp-gallery-track-wrapper {
+  overflow: hidden;
+  padding: 20px 0;
+}
+
+.lp-gallery-track {
+  display: flex;
+  gap: 24px;
+  padding: 0 48px;
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* ==========================================
+   6. POSE CARDS (3D Tilt)
+   ========================================== */
+.lp-card {
+  flex: 0 0 280px;
+  height: 380px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+  will-change: transform;
+  transition: box-shadow 0.3s ease;
+  /* 3D perspective is applied per-card via inline style */
+}
+
+.lp-card:hover {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 159, 67, 0.08);
+}
+
+/* Shimmer/glow on hover */
+.lp-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 159, 67, 0.12), transparent 60%);
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lp-card:hover::before {
+  opacity: 1;
+}
+
+/* Card emoji icon */
+.lp-card-icon {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 72px;
+  will-change: transform;
+  transition: transform 0.3s ease;
+}
+
+.lp-card:hover .lp-card-icon {
+  transform: translateY(-8px) scale(1.1);
+}
+
+/* Card info slides up on hover */
+.lp-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 60%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  will-change: transform, opacity;
+  transform: translateY(24px);
+  opacity: 0.7;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+  z-index: 2;
+}
+
+.lp-card:hover .lp-card-info {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.lp-card-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.lp-card-sanskrit {
+  font-size: 13px;
+  color: rgba(255, 159, 67, 0.8);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.lp-card-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lp-tag {
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Scroll hint arrows */
+.lp-gallery-scroll-hint {
+  text-align: center;
+  padding: 12px 0;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* ==========================================
+   7. CTA SECTION (Magnetic Button)
+   ========================================== */
+.lp-cta-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+  position: relative;
+}
+
+.lp-cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255, 159, 67, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.lp-cta-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 159, 67, 0.7);
+  margin-bottom: 24px;
+  will-change: opacity, transform;
+  animation: lpSubReveal 1s ease 0.2s both;
+}
+
+.lp-cta-headline {
+  font-size: clamp(36px, 6vw, 80px);
+  font-weight: 900;
+  color: white;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-bottom: 16px;
+  will-change: opacity, transform;
+  animation: lpSubReveal 1s ease 0.4s both;
+}
+
+.lp-cta-sub {
+  font-size: clamp(16px, 2vw, 20px);
+  color: rgba(255, 255, 255, 0.45);
+  max-width: 440px;
+  line-height: 1.6;
+  margin-bottom: 64px;
+  will-change: opacity, transform;
+  animation: lpSubReveal 1s ease 0.6s both;
+}
+
+/* Magnetic Button wrapper */
+.lp-magnetic-wrap {
+  position: relative;
+  display: inline-block;
+  will-change: transform;
+  /* Smooth return when cursor leaves */
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.lp-magnetic-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 56px;
+  border-radius: 60px;
+  border: none;
+  background: linear-gradient(135deg, #ff9f43 0%, #f7c59f 50%, #ff9f43 100%);
+  background-size: 200%;
+  color: #1a0a00;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: none;
+  will-change: transform, box-shadow;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.5s ease;
+  box-shadow:
+    0 0 0 0 rgba(255, 159, 67, 0),
+    0 12px 40px rgba(255, 159, 67, 0.3);
+  overflow: hidden;
+}
+
+.lp-magnetic-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 60px;
+  background: rgba(255, 255, 255, 0);
+  will-change: opacity;
+  transition: opacity 0.2s ease;
+}
+
+.lp-magnetic-btn:hover {
+  background-position: 100%;
+  box-shadow:
+    0 0 0 6px rgba(255, 159, 67, 0.15),
+    0 20px 60px rgba(255, 159, 67, 0.45);
+  transform: scale(1.04);
+}
+
+.lp-magnetic-btn:active {
+  transform: scale(0.97);
+}
+
+.lp-btn-icon {
+  font-size: 22px;
+  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.lp-magnetic-btn:hover .lp-btn-icon {
+  transform: rotate(15deg) scale(1.2);
+}
+
+/* Footer tagline */
+.lp-footer-tagline {
+  margin-top: 48px;
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 768px) {
+  .lp-nav {
+    padding: 20px 24px;
+  }
+
+  .lp-gallery-track {
+    padding: 0 24px;
+  }
+
+  .lp-hero {
+    padding: 100px 20px 60px;
+  }
+
+  .lp-letter {
+    letter-spacing: -2px;
+  }
+
+  .lp-card {
+    flex: 0 0 240px;
+    height: 320px;
+  }
+}

@@ -1,0 +1,113 @@
+/* InstallPWA.css */
+
+.pwa-banner {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(30, 41, 36, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(126, 171, 142, 0.2);
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    animation: pwaSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pwaSlideUp {
+    from { transform: translate(-50%, 100px); opacity: 0; }
+    to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+.pwa-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.pwa-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(126, 171, 142, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pwa-text strong {
+    display: block;
+    color: #ffffff;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    font-family: 'Inter', sans-serif;
+}
+
+.pwa-text p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.pwa-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.pwa-btn-dismiss {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pwa-btn-dismiss:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+
+.pwa-btn-install {
+    background: #7eab8e;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pwa-btn-install:hover {
+    background: #6b9e82;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    .pwa-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        bottom: 16px;
+    }
+    .pwa-actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 8px;
+    }
+}

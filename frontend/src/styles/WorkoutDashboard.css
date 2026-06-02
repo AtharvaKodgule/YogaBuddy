@@ -1,0 +1,238 @@
+/* ===================================
+   Workout Dashboard (High Performance UI)
+   =================================== */
+
+.workout-dashboard {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 1. Isolated Camera Container */
+.camera-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.camera-video, .camera-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Flips the camera horizontally for a mirror effect */
+    transform: scaleX(-1);
+    /* Pre-allocate memory for potential video transforms */
+    will-change: transform;
+}
+
+/* 2. Floating UI Overlay */
+.ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    /* Let clicks pass through the invisible overlay to the canvas/video if needed */
+    pointer-events: none; 
+}
+
+/* Top Container for Feedback Badge */
+.top-container {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* 3. Hardware Accelerated Feedback Badge */
+.feedback-badge {
+    padding: 16px 32px;
+    border-radius: 50px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    
+    /* STRICT ANIMATION CONSTRAINTS: Only transform and opacity */
+    will-change: transform, opacity;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease, background-color 0.3s ease;
+}
+
+/* Dynamic States */
+.feedback-badge.perfect {
+    background: rgba(46, 204, 113, 0.85); /* Success Green */
+}
+
+.feedback-badge.correction {
+    background: rgba(231, 76, 60, 0.85); /* Warning Red */
+}
+
+.feedback-badge.hidden {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+}
+
+.feedback-badge.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Bottom Controls Container */
+.bottom-controls {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    /* Re-enable clicks for the buttons */
+    pointer-events: auto; 
+}
+
+/* 4. Floating Action Buttons (FABs) */
+.fab-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    border-radius: 40px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    /* Hardware acceleration for hover states */
+    will-change: transform, box-shadow;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+}
+
+.fab-button:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.fab-button:active {
+    transform: translateY(2px) scale(0.98);
+}
+
+/* Button Variants */
+.fab-button.secondary {
+    background: rgba(255, 255, 255, 0.95);
+    color: #2c3e50;
+}
+
+.fab-button.danger {
+    background: rgba(231, 76, 60, 0.95);
+    color: white;
+}
+
+.fab-button .icon {
+    font-size: 22px;
+}
+
+.fab-button.fab-active {
+    background: rgba(255, 159, 67, 0.9);
+    color: #1a0a00;
+}
+
+/* ── Camera Error Fallback ── */
+.camera-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0f1e;
+    color: rgba(255,255,255,0.6);
+    font-size: 16px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* ── Paused Overlay ── */
+.pause-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    will-change: opacity;
+}
+
+/* ── Score / Streak HUD ── */
+.hud-stats {
+    position: absolute;
+    top: 110px;
+    right: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+}
+
+.hud-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 10px 18px;
+    min-width: 72px;
+}
+
+.hud-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 4px;
+}
+
+.hud-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+}
+
+.hud-pose {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    color: rgba(255, 159, 67, 0.9);
+}

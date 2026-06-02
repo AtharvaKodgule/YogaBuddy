@@ -1,0 +1,701 @@
+/* ── CSS Variables ──────────────────────────────────────────────────────── */
+:root {
+  --jm-bg: #0b0f0d;
+  --jm-sage: #6b9e8c;
+  --jm-sage-glow: rgba(107, 158, 140, 0.4);
+  --jm-amber: #c9964a;
+  --jm-amber-glow: rgba(201, 150, 74, 0.4);
+  --jm-red: #c05c4a;
+  --jm-red-glow: rgba(192, 92, 74, 0.4);
+  --jm-gold: #ffd700;
+  
+  --jm-text-light: #e0e5e2;
+  --jm-text-muted: #8a9992;
+  --jm-border: rgba(255, 255, 255, 0.12);
+  --jm-hud-bg: rgba(15, 20, 18, 0.85);
+}
+
+/* ── Keyframe Animations ────────────────────────────────────────────────── */
+@keyframes jmPulseFlame {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes jmPulseGlow {
+  0% { box-shadow: 0 0 10px var(--glow-color); }
+  50% { box-shadow: 0 0 25px var(--glow-color); }
+  100% { box-shadow: 0 0 10px var(--glow-color); }
+}
+
+@keyframes jmShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes jmSlideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes jmFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes jmModalOpen {
+  from { transform: translate(-50%, 100%); opacity: 0; }
+  to { transform: translate(-50%, -50%); opacity: 1; }
+}
+
+@keyframes jmModalClose {
+  from { transform: translate(-50%, -50%); opacity: 1; }
+  to { transform: translate(-50%, 100%); opacity: 0; }
+}
+
+@keyframes jmPetalFill {
+  0% { transform: scale(0.5); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes jmSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Pure CSS Confetti Burst */
+@keyframes jmConfettiBurst {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-150px) scale(0); opacity: 0; }
+}
+
+/* ── Container ──────────────────────────────────────────────────────────── */
+.jm-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--jm-bg);
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(107, 158, 140, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(201, 150, 74, 0.04) 0%, transparent 50%);
+  color: var(--jm-text-light);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ── HUD Header ─────────────────────────────────────────────────────────── */
+.jm-hud {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--jm-hud-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--jm-border);
+}
+
+.jm-level-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--jm-border);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--jm-text-light);
+}
+
+.jm-xp-container {
+  flex: 1;
+  max-width: 300px;
+  margin: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.jm-xp-text {
+  font-size: 0.75rem;
+  color: var(--jm-text-muted);
+  margin-bottom: 6px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.jm-xp-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.jm-xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--jm-sage), #8bcab3);
+  border-radius: 4px;
+  transition: width 600ms ease-out;
+  width: 0%; /* overridden by inline style */
+}
+
+.jm-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.jm-streak {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--jm-text-muted);
+}
+
+.jm-streak.active {
+  color: var(--jm-text-light);
+}
+
+.jm-flame-icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.jm-streak.hot .jm-flame-icon {
+  color: var(--jm-gold);
+  animation: jmPulseFlame 1.5s infinite;
+}
+
+.jm-shield-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  background: #3b82f6;
+  border-radius: 50%;
+  border: 2px solid var(--jm-bg);
+}
+
+.jm-refresh-btn {
+  background: none;
+  border: none;
+  color: var(--jm-text-muted);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.jm-refresh-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--jm-text-light);
+}
+
+.jm-refresh-btn.spinning svg {
+  animation: jmSpin 1s linear infinite;
+}
+
+/* ── Toast ──────────────────────────────────────────────────────────────── */
+.jm-toast {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  background: var(--jm-sage);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 60;
+  animation: jmSlideInRight 0.3s ease-out;
+}
+
+.jm-toast.hiding {
+  animation: jmFadeOut 0.3s ease-in forwards;
+}
+
+/* ── Daily Challenge Banner ─────────────────────────────────────────────── */
+.jm-challenge-banner {
+  background: linear-gradient(90deg, #c9964a, #d4a96a, #c9964a);
+  background-size: 200% 100%;
+  animation: jmShimmer 3s infinite linear;
+  color: #1a1a1a;
+  padding: 12px 24px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  z-index: 40;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* ── Scroll Area ────────────────────────────────────────────────────────── */
+.jm-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  padding: 60px 0 120px 0;
+  scroll-behavior: smooth;
+  /* Hide scrollbar */
+  scrollbar-width: none; 
+}
+.jm-scroll-area::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Winding Path Layout ────────────────────────────────────────────────── */
+.jm-path-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+}
+
+/* SVG Line connecting nodes */
+.jm-path-svg {
+  position: absolute;
+  top: 40px; /* start at center of first node */
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.jm-path-line {
+  fill: none;
+  stroke-width: 4px;
+}
+
+.jm-path-line.mastered {
+  stroke: var(--jm-sage);
+}
+
+.jm-path-line.unmastered {
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-dasharray: 8 8;
+}
+
+/* ── Pose Node ──────────────────────────────────────────────────────────── */
+.jm-node-wrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Hide before reveal */
+  opacity: 0;
+  transform: translateY(30px);
+  will-change: transform, opacity;
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+
+/* Zig-zag positioning */
+.jm-node-wrapper.odd {
+  transform: translate(-80px, 30px);
+}
+.jm-node-wrapper.even {
+  transform: translate(80px, 30px);
+}
+
+/* Revealed state */
+.jm-node-wrapper.revealed.odd {
+  opacity: 1;
+  transform: translate(-80px, 0);
+}
+.jm-node-wrapper.revealed.even {
+  opacity: 1;
+  transform: translate(80px, 0);
+}
+
+/* The circle */
+.jm-node-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--jm-hud-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease;
+}
+
+.jm-node-circle:hover {
+  transform: scale(1.05);
+}
+
+/* Difficulty glows */
+.jm-node-wrapper.Beginner .jm-node-circle {
+  --glow-color: var(--jm-sage-glow);
+  border-color: var(--jm-sage);
+  animation: jmPulseGlow 3s infinite ease-in-out;
+}
+.jm-node-wrapper.Intermediate .jm-node-circle {
+  --glow-color: var(--jm-amber-glow);
+  border-color: var(--jm-amber);
+  animation: jmPulseGlow 3s infinite ease-in-out;
+}
+.jm-node-wrapper.Advanced .jm-node-circle {
+  --glow-color: var(--jm-red-glow);
+  border-color: var(--jm-red);
+  animation: jmPulseGlow 3s infinite ease-in-out;
+}
+
+/* Locked state */
+.jm-node-wrapper.locked .jm-node-circle {
+  filter: grayscale(100%);
+  opacity: 0.4;
+  animation: none;
+  border-color: var(--jm-border);
+  cursor: not-allowed;
+}
+
+.jm-node-wrapper.locked .jm-node-circle:hover {
+  transform: none;
+}
+
+/* Lock Icon */
+.jm-lock-icon {
+  width: 24px;
+  height: 24px;
+  color: #fff;
+}
+
+/* Daily Challenge styling */
+.jm-node-wrapper.daily-challenge .jm-node-circle {
+  border-color: var(--jm-gold);
+  border-width: 3px;
+}
+
+.jm-dc-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--jm-gold);
+  color: #000;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Recommended badge */
+.jm-recommended-badge {
+  position: absolute;
+  top: -24px;
+  background: var(--jm-sage);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+/* Pose image placeholder / inner circle */
+.jm-node-inner {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Metadata below node */
+.jm-node-meta {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.jm-node-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--jm-text-light);
+  margin-bottom: 6px;
+}
+
+/* Mastery Petals */
+.jm-mastery {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+.jm-petal {
+  width: 12px;
+  height: 12px;
+  fill: transparent;
+  stroke: var(--jm-text-muted);
+  stroke-width: 2;
+}
+
+.jm-petal.filled {
+  fill: var(--jm-sage);
+  stroke: var(--jm-sage);
+}
+
+/* Tooltip for locked nodes */
+.jm-tooltip {
+  position: absolute;
+  top: -40px;
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.2s;
+  z-index: 20;
+}
+
+.jm-node-circle:hover + .jm-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ── Modal (React Portal) ───────────────────────────────────────────────── */
+.jm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jm-modal {
+  background: rgba(20, 26, 23, 0.9);
+  border: 1px solid var(--jm-border);
+  border-radius: 24px;
+  padding: 32px;
+  width: 90%;
+  max-width: 440px;
+  position: relative;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+  animation: jmModalOpen 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.jm-modal.closing {
+  animation: jmModalClose 0.3s ease-in forwards;
+}
+
+.jm-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--jm-text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.jm-modal-close:hover {
+  color: #fff;
+}
+
+.jm-modal-header {
+  margin-bottom: 24px;
+}
+
+.jm-modal-sanskrit {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--jm-text-light);
+  margin: 0 0 4px 0;
+}
+
+.jm-modal-english {
+  font-size: 1rem;
+  color: var(--jm-text-muted);
+  margin: 0;
+}
+
+.jm-diff-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.jm-diff-badge.Beginner { background: rgba(107, 158, 140, 0.15); color: var(--jm-sage); }
+.jm-diff-badge.Intermediate { background: rgba(201, 150, 74, 0.15); color: var(--jm-amber); }
+.jm-diff-badge.Advanced { background: rgba(192, 92, 74, 0.15); color: var(--jm-red); }
+
+.jm-modal-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #d1d5db;
+  margin-bottom: 24px;
+}
+
+.jm-modal-mastery {
+  background: rgba(255,255,255,0.03);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jm-mastery-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.jm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.jm-tag {
+  background: rgba(255,255,255,0.08);
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  color: #fff;
+}
+
+.jm-warning {
+  background: rgba(201, 150, 74, 0.1);
+  border-left: 3px solid var(--jm-amber);
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  color: #e5e7eb;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 12px;
+  border-radius: 4px;
+}
+
+.jm-modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.jm-start-btn {
+  flex: 1;
+  background: var(--jm-sage);
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.jm-start-btn:hover {
+  background: #5a8a79;
+}
+
+.jm-fav-btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--jm-border);
+  color: var(--jm-text-muted);
+  width: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.jm-fav-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.jm-fav-btn.active {
+  color: var(--jm-red);
+}
+
+/* ── Full Screen Celebration ────────────────────────────────────────────── */
+.jm-celebration-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(107, 158, 140, 0.15);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: jmFadeOut 2s ease-in forwards;
+  animation-delay: 1.5s;
+  pointer-events: none;
+}
+
+.jm-mastered-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 4px 20px rgba(107, 158, 140, 0.8);
+  transform: scale(0.5);
+  animation: jmPetalFill 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (max-width: 600px) {
+  .jm-hud { flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
+  .jm-xp-container { order: 3; max-width: 100%; margin: 0; }
+  .jm-path-container { gap: 60px; }
+  .jm-node-wrapper.odd { transform: translate(-60px, 30px); }
+  .jm-node-wrapper.even { transform: translate(60px, 30px); }
+  .jm-node-wrapper.revealed.odd { transform: translate(-60px, 0); }
+  .jm-node-wrapper.revealed.even { transform: translate(60px, 0); }
+  .jm-path-svg { width: 120px; }
+}

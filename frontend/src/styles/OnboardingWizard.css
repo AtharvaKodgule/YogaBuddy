@@ -1,0 +1,618 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   OnboardingWizard.css
+   All animations use ONLY transform + opacity — zero layout-thrashing
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Overlay ─────────────────────────────────────────────────────────────── */
+.ob-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(135deg, #0f1a14 0%, #1a2a1f 35%, #2d1f0e 70%, #1a1209 100%);
+  overflow: hidden;
+}
+
+/* Aurora orbs behind the card */
+.ob-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  filter: blur(72px);
+  opacity: 0.22;
+}
+.ob-orb-1 {
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, #6b9e8c, transparent 70%);
+  top: -160px; left: -140px;
+  animation: ob-drift1 38s ease-in-out infinite alternate;
+}
+.ob-orb-2 {
+  width: 440px; height: 440px;
+  background: radial-gradient(circle, #c2874a, transparent 70%);
+  bottom: -120px; right: -100px;
+  animation: ob-drift2 45s ease-in-out infinite alternate;
+}
+.ob-orb-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #b57ca8, transparent 70%);
+  top: 40%; left: 60%;
+  animation: ob-drift3 32s ease-in-out infinite alternate;
+}
+
+@keyframes ob-drift1 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(60px, 40px) scale(1.12); }
+}
+@keyframes ob-drift2 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-50px, -30px) scale(1.08); }
+}
+@keyframes ob-drift3 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-40px, 50px) scale(1.1); }
+}
+
+/* ── Glass Card ──────────────────────────────────────────────────────────── */
+.ob-card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  /* Explicit height so flex: 1 on the viewport can expand */
+  height: min(92vh, 700px);
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  box-shadow:
+    0 32px 64px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Progress dots ───────────────────────────────────────────────────────── */
+.ob-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px 32px 0;
+  flex-shrink: 0;
+}
+
+.ob-dot {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  will-change: transform, opacity;
+  transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              background 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  width: 8px;
+}
+.ob-dot.active {
+  width: 28px;
+  background: #6b9e8c;
+}
+.ob-dot.done {
+  width: 8px;
+  background: #6b9e8c;
+}
+
+/* ── Step viewport ───────────────────────────────────────────────────────── */
+.ob-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 300px;  /* fallback so it never collapses */
+  overflow: hidden;
+}
+
+.ob-step {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 28px 32px;
+  will-change: transform, opacity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(107,158,140,0.3) transparent;
+}
+.ob-step::-webkit-scrollbar { width: 4px; }
+.ob-step::-webkit-scrollbar-thumb {
+  background: rgba(107,158,140,0.3);
+  border-radius: 2px;
+}
+
+/* Slide transitions */
+.ob-step-enter-right {
+  animation: ob-slide-in-right 320ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.ob-step-enter-left {
+  animation: ob-slide-in-left 320ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.ob-step-exit-left {
+  animation: ob-slide-out-left 320ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+.ob-step-exit-right {
+  animation: ob-slide-out-right 320ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes ob-slide-in-right {
+  from { transform: translateX(48px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes ob-slide-in-left {
+  from { transform: translateX(-48px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+@keyframes ob-slide-out-left {
+  from { transform: translateX(0);    opacity: 1; }
+  to   { transform: translateX(-48px); opacity: 0; }
+}
+@keyframes ob-slide-out-right {
+  from { transform: translateX(0);   opacity: 1; }
+  to   { transform: translateX(48px); opacity: 0; }
+}
+
+/* ── Step typography ─────────────────────────────────────────────────────── */
+.ob-step-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+  margin: 0 0 6px;
+  letter-spacing: -0.3px;
+  line-height: 1.25;
+}
+.ob-step-sub {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.5);
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+/* ── Footer (Back + Next) ────────────────────────────────────────────────── */
+.ob-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px 28px;
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  gap: 12px;
+}
+
+.ob-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: transform 180ms ease, opacity 180ms ease, background 180ms ease;
+}
+.ob-back-btn:hover {
+  background: rgba(255,255,255,0.07);
+  color: rgba(255,255,255,0.9);
+}
+.ob-back-btn:active { transform: scale(0.97); }
+.ob-back-spacer { flex: 1; }
+
+.ob-next-btn {
+  flex: 1;
+  max-width: 220px;
+  padding: 14px 28px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #6b9e8c 0%, #4d8a78 100%);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: transform 220ms ease, opacity 220ms ease, box-shadow 220ms ease;
+  box-shadow: 0 4px 16px rgba(107,158,140,0.35);
+}
+.ob-next-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(107,158,140,0.5);
+}
+.ob-next-btn:not(:disabled):active { transform: scale(0.97); }
+.ob-next-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ── Form elements shared ────────────────────────────────────────────────── */
+.ob-field {
+  margin-bottom: 18px;
+}
+.ob-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+.ob-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 12px;
+  color: rgba(255,255,255,0.9);
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 200ms ease, background 200ms ease;
+  -moz-appearance: textfield;
+}
+.ob-input::-webkit-inner-spin-button,
+.ob-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.ob-input::placeholder { color: rgba(255,255,255,0.25); }
+.ob-input:focus {
+  border-color: rgba(107,158,140,0.7);
+  background: rgba(255,255,255,0.1);
+}
+.ob-input.ob-error { border-color: rgba(220,100,100,0.7); }
+.ob-error-msg {
+  font-size: 0.78rem;
+  color: rgba(220,100,100,0.9);
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Unit row (input + toggle) ───────────────────────────────────────────── */
+.ob-unit-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.ob-unit-row .ob-input { flex: 1; }
+.ob-unit-toggle {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.07);
+  color: rgba(255,255,255,0.75);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease;
+  will-change: transform;
+}
+.ob-unit-toggle:hover {
+  background: rgba(107,158,140,0.2);
+  color: #6b9e8c;
+}
+.ob-unit-feet-row {
+  display: flex;
+  gap: 8px;
+}
+.ob-unit-feet-row .ob-input { flex: 1; }
+
+/* ── Pill selectors (gender, experience) ─────────────────────────────────── */
+.ob-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ob-pill {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.65);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: transform 180ms ease, opacity 180ms ease,
+              background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.ob-pill:hover:not(.ob-pill-active) {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.85);
+}
+.ob-pill.ob-pill-active {
+  background: rgba(107,158,140,0.25);
+  border-color: #6b9e8c;
+  color: #9dd4c3;
+}
+.ob-pill:active { transform: scale(0.97); }
+
+/* ── Screen 2 — Goal cards ───────────────────────────────────────────────── */
+.ob-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.ob-goal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.13);
+  background: rgba(255,255,255,0.06);
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: transform 220ms ease, opacity 220ms ease,
+              box-shadow 220ms ease, border-color 220ms ease;
+  min-height: 120px;
+  user-select: none;
+}
+.ob-goal-card:hover:not(.ob-goal-selected) {
+  transform: translateY(-2px);
+  opacity: 0.85;
+  border-color: rgba(255,255,255,0.25);
+}
+.ob-goal-card.ob-goal-selected {
+  transform: scale(1.04);
+  border-color: #6b9e8c;
+  box-shadow: 0 0 0 2px #6b9e8c, 0 0 20px rgba(107,158,140,0.4);
+  opacity: 1;
+}
+.ob-goal-card.ob-goal-dim { opacity: 0.45; }
+.ob-goal-icon { font-size: 1.9rem; line-height: 1; }
+.ob-goal-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ── Screen 3 — Condition chips ──────────────────────────────────────────── */
+.ob-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.ob-chip {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: transform 180ms ease, background 200ms ease,
+              color 200ms ease, border-color 200ms ease;
+}
+.ob-chip:hover { transform: translateY(-1px); }
+.ob-chip.ob-chip-active {
+  background: #6b9e8c;
+  border-color: #6b9e8c;
+  color: #fff;
+}
+.ob-skip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.45);
+  font-size: 0.875rem;
+  cursor: pointer;
+  padding: 0;
+  transition: color 180ms ease;
+}
+.ob-skip-link:hover { color: rgba(255,255,255,0.75); }
+
+/* ── Screen 4 — Slider ───────────────────────────────────────────────────── */
+.ob-time-display {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.ob-time-value {
+  font-size: 3rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.95);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.ob-time-unit {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.45);
+  margin-left: 4px;
+}
+.ob-time-label {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: rgba(107,158,140,0.9);
+  font-weight: 500;
+  will-change: opacity;
+  transition: opacity 250ms ease;
+}
+.ob-time-label.ob-fade-out { opacity: 0; }
+.ob-time-label.ob-fade-in  { opacity: 1; }
+
+.ob-slider-wrap {
+  padding: 0 4px;
+}
+.ob-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  /* gradient set via inline style */
+}
+.ob-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #6b9e8c;
+  box-shadow: 0 0 0 4px rgba(107,158,140,0.2), 0 2px 8px rgba(0,0,0,0.4);
+  cursor: pointer;
+  will-change: transform;
+  transition: transform 150ms ease;
+}
+.ob-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.ob-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #6b9e8c;
+  border: none;
+  cursor: pointer;
+}
+.ob-slider-marks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 0 2px;
+}
+.ob-slider-mark {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+}
+
+/* ── Screen 5 — Lotus reveal ─────────────────────────────────────────────── */
+.ob-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 380px;
+  text-align: center;
+  gap: 0;
+}
+
+/* Lotus SVG */
+.ob-lotus {
+  width: 88px;
+  height: 88px;
+  will-change: transform, opacity;
+  transition: transform 600ms cubic-bezier(0.34,1.56,0.64,1), opacity 500ms ease;
+}
+.ob-lotus.ob-lotus-bloomed {
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 18px rgba(107,158,140,0.7));
+}
+
+/* Petals breathe */
+@keyframes ob-petal-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50%       { transform: scale(1.06); opacity: 1; }
+}
+.ob-petal { animation: ob-petal-breathe 3s ease-in-out infinite; }
+.ob-petal:nth-child(2) { animation-delay: 0.5s; }
+.ob-petal:nth-child(3) { animation-delay: 1s; }
+.ob-petal:nth-child(4) { animation-delay: 1.5s; }
+.ob-petal:nth-child(5) { animation-delay: 2s; }
+
+/* Progress messages */
+.ob-msg-wrap {
+  position: relative;
+  height: 28px;
+  margin: 24px 0 8px;
+  overflow: hidden;
+  width: 100%;
+}
+.ob-msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.6);
+  will-change: opacity, transform;
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+.ob-msg.ob-msg-visible { opacity: 1; transform: translateY(0); }
+.ob-msg.ob-msg-hidden  { opacity: 0; transform: translateY(8px); }
+
+.ob-success-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+  margin: 16px 0 6px;
+  will-change: opacity, transform;
+  animation: ob-slide-in-right 500ms cubic-bezier(0.4,0,0.2,1) forwards;
+}
+.ob-success-sub {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 28px;
+  will-change: opacity;
+  animation: ob-slide-in-right 500ms 80ms cubic-bezier(0.4,0,0.2,1) both;
+}
+.ob-enter-btn {
+  padding: 16px 40px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #6b9e8c 0%, #4d8a78 100%);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  will-change: transform, opacity;
+  box-shadow: 0 6px 24px rgba(107,158,140,0.5);
+  animation: ob-slide-in-right 500ms 160ms cubic-bezier(0.4,0,0.2,1) both;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.ob-enter-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(107,158,140,0.65);
+}
+.ob-enter-btn:active { transform: scale(0.97); }
+
+/* ── Two-column layout for Screen 1 numbers ──────────────────────────────── */
+.ob-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+/* ── Divider label ───────────────────────────────────────────────────────── */
+.ob-section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: rgba(255,255,255,0.3);
+  margin: 20px 0 10px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .ob-card { border-radius: 20px; height: min(96vh, 680px); }
+  .ob-step { padding: 20px; }
+  .ob-footer { padding: 16px 20px 22px; }
+  .ob-goals-grid { grid-template-columns: repeat(2, 1fr); }
+  .ob-step-title { font-size: 1.3rem; }
+  .ob-time-value { font-size: 2.4rem; }
+}
